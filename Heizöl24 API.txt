@@ -1,0 +1,37 @@
+Aufruf /heizoelpreise & Veränderung Diagramm
+GET https://www.heizoel24.de/api/site/1/prices/history?amount=3000&productId=1&rangeType=1
+
+
+Kalkulation
+POST 
+https://www.heizoel24.de/api/kalkulation/berechnen
+Payload {"ZipCode":"59597","Amount":2000,"Stations":1,"Product":{"Id":1},"Parameters":[{"Id":5},{"Id":24},{"Id":-2},{"Id":11},{"Id":9}],"CountryId":1,"ProductGroupId":1}
+
+Veränderung Diagramm nach Kalkulation (Keine Menge einstellbar)
+GET 
+https://www.heizoel24.de/api/site/1/prices/history-local?
+regionId=0&
+rangeType=3&
+withEndDate=true&
+stateName=nordrhein-westfalen&
+countyOrCityZipCode=soest&
+cityZipCode=erwitte-59597
+
+
+GET
+https://www.heizoel24.de/api/kalkulation/init/1/1
+
+(Keine Menge einstellbar)
+GET
+https://www.heizoel24.de/api/site/1/prices/interday-local?stateName=nordrhein-westfalen&countyOrCityZipCode=soest&cityZipCode=erwitte-59597
+
+GET
+https://www.heizoel24.de/api/site/1/prices/matrix?zipCode=59597&amounts=1000&amounts=2000&amounts=3000&amounts=4000&amounts=5000&amounts=8000&amounts=10000&stations=1&stations=2&stations=3&stations=4&stations=5&productId=1
+
+
+GET
+https://www.heizoel24.de/api/site/1/pages/tankstorages?stateName=nordrhein-westfalen&countyOrCityZipCode=soest&cityZipCode=erwitte-59597
+
+
+GET
+https://www.heizoel24.de/api/site/1/barometer?stateName=nordrhein-westfalen&countyOrCityZipCode=soest
